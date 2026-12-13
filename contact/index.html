@@ -5,7 +5,7 @@
 <base href="/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Book a free inspection with NAVA INTERIOR in Dubai. Send your details and get a written quote on WhatsApp.">
-<link rel="canonical" href="https://www.navainteriordubai.com/contact/">
+<link rel="canonical" href="https://navainteriordubai.com/contact/">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18400415095"></script>
 <script>
@@ -572,7 +572,7 @@ footer.site ul a:hover{color:#E3C68F}
 .case-photos figure:nth-child(n+3){grid-column:span 2}
 @media (max-width:520px){.case-photos figure:nth-child(n+3){grid-column:span 3}.case-photos figure:last-child{grid-column:1/-1}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "NAVA INTERIOR", "url": "https://www.navainteriordubai.com/", "telephone": "+971567522656", "email": "info@navainteriordubai.com", "image": "https://www.navainteriordubai.com/img/hero-luxury-master-suite.jpg", "priceRange": "AED", "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"}, "areaServed": ["Dubai", "Abu Dhabi", "Sharjah", "Ajman"], "openingHours": "Mo-Sa 09:00-19:00", "description": "Painting, waterproofing, gypsum ceilings, tiling, carpentry, AC, electrical and plumbing for villas, apartments and offices in the UAE. Free inspection and written quote, 90-day warranty.", "sameAs": []}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "NAVA INTERIOR", "url": "https://navainteriordubai.com/", "telephone": "+971567522656", "email": "info@navainteriordubai.com", "image": "https://navainteriordubai.com/img/hero-luxury-master-suite.jpg", "priceRange": "AED", "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"}, "areaServed": ["Dubai", "Abu Dhabi", "Sharjah", "Ajman"], "openingHours": "Mo-Sa 09:00-19:00", "description": "Painting, waterproofing, gypsum ceilings, tiling, carpentry, AC, electrical and plumbing for villas, apartments and offices in the UAE. Free inspection and written quote, 90-day warranty.", "sameAs": []}</script>
 </head>
 <body>
 
@@ -1135,8 +1135,8 @@ const baSlider = ba => `<figure class="ba" style="--pos:50%"><img src="${ba.afte
 const PRICED = new Set(["painting","apartment-painting","villa-painting","office-painting"]);
 const priced = s => PRICED.has(s.id) && typeof s.from === "number";
 const fromLabel = s => priced(s) ? `From ${aed(s.from)}` : "Free quote";
-const pkgCard = s => `<a class="pkg" href="#${s.id}"><img src="${s.photo}" alt="${s.photoAlt}" loading="lazy"><div><h3>${s.name}</h3><p>${s.short}</p><span class="from"><span>${fromLabel(s)}</span><span>View →</span></span></div></a>`;
-const svcCard = s => `<a class="svc" href="#${s.id}">
+const pkgCard = s => `<a class="pkg" href="${svcHref(s.id)}"><img src="${s.photo}" alt="${s.photoAlt}" loading="lazy"><div><h3>${s.name}</h3><p>${s.short}</p><span class="from"><span>${fromLabel(s)}</span><span>View →</span></span></div></a>`;
+const svcCard = s => `<a class="svc" href="${svcHref(s.id)}">
   <span class="ico">${icon(s.k)}</span><h3>${s.name}</h3><p>${s.short}</p>
   <span class="from"><span>${fromLabel(s)}</span><span>View →</span></span></a>`;
 
@@ -1173,7 +1173,7 @@ home: () => `
 
 <section class="band"><div class="wrap">
   <div class="sec-head"><div><div class="eyebrow">What we do</div><h2 style="margin-top:8px">Complete interior and property services</h2><p class="lede">From a single repair to a full villa renovation, every trade under one roof.</p></div><a class="btn btn-ink" href="#services">All ${SERVICES.length} services</a></div>
-  <div class="cat-grid">${HOME_CATS.map(([id,label,img,pos])=>`<a class="cat" href="#${id}"><img src="img/${img}" alt="" loading="lazy"${pos?` style="object-position:${pos}"`:""}><span><b>${label}</b><small>Explore →</small></span></a>`).join("")}</div>
+  <div class="cat-grid">${HOME_CATS.map(([id,label,img,pos])=>`<a class="cat" href="${svcHref(id)}"><img src="img/${img}" alt="" loading="lazy"${pos?` style="object-position:${pos}"`:""}><span><b>${label}</b><small>Explore →</small></span></a>`).join("")}</div>
 </div></section>
 
 <section class="band alt"><div class="wrap">${caseStudy().replace('class="case"','class="case" style="margin:0;padding:0;border:0"')}</div></section>
@@ -1248,7 +1248,7 @@ gallery: () => `${pageHead("Our work","Recent jobs across the UAE","A selection 
   <article class="case">
     <div>${baSlider(DUCT_BA)}</div>
     <div><div class="eyebrow">Before & after · AC</div><h2>${DUCT_BA.title}</h2><p class="body">${DUCT_BA.body}</p><p class="body">Drag the slider to compare.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px"><a class="btn btn-brass" href="#contact" data-svc="duct-cleaning">Book duct cleaning</a><a class="btn btn-ghost" href="#duct-cleaning">About this service</a></div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px"><a class="btn btn-brass" href="#contact" data-svc="duct-cleaning">Book duct cleaning</a><a class="btn btn-ghost" href="/services/duct-cleaning/">About this service</a></div></div>
   </article>
   <h2 style="margin-bottom:20px">All projects</h2>
   <div class="filters" role="group" aria-label="Filter projects">${["All","AC","Painting","Carpentry","Plumbing","CCTV","Electrical","TV mounting","Water heaters","Waterproofing","Pools","Outdoor","Moulding","Tiles","Gypsum","Renovation"].map((f,i)=>`<button type="button" data-f="${f}" aria-pressed="${i===0}">${f}</button>`).join("")}</div>
@@ -1284,7 +1284,7 @@ function renderAZ(){
   const q = (document.getElementById("svcSearch")?.value||"").toLowerCase().trim();
   const items = AZ.filter(s=>(cat==="All"||s.cat===cat) && (!q || (s.name+" "+s.short).toLowerCase().includes(q)));
   const groups = {}; items.forEach(s=>(groups[s.name[0].toUpperCase()] ||= []).push(s));
-  list.innerHTML = Object.keys(groups).length ? Object.entries(groups).map(([l,arr])=>`<div class="az-group" id="az-${l}"><h2>${l}</h2><div class="az-rows">${arr.map(s=>`<a class="az-row" href="#${s.id}"><span class="ico">${icon(s.k)}</span><span><b>${s.name}</b><p>${s.short}</p><span class="tag"><span>${fromLabel(s)}</span><span>${s.cat}</span><span>${s.time}</span></span></span></a>`).join("")}</div></div>`).join("") : `<p class="lede" style="padding-block:24px">No service matches "${q.replace(/[<>&"]/g,"")}". Try another word, or message us on WhatsApp and we'll tell you if we can help.</p>`;
+  list.innerHTML = Object.keys(groups).length ? Object.entries(groups).map(([l,arr])=>`<div class="az-group" id="az-${l}"><h2>${l}</h2><div class="az-rows">${arr.map(s=>`<a class="az-row" href="${svcHref(s.id)}"><span class="ico">${icon(s.k)}</span><span><b>${s.name}</b><p>${s.short}</p><span class="tag"><span>${fromLabel(s)}</span><span>${s.cat}</span><span>${s.time}</span></span></span></a>`).join("")}</div></div>`).join("") : `<p class="lede" style="padding-block:24px">No service matches "${q.replace(/[<>&"]/g,"")}". Try another word, or message us on WhatsApp and we'll tell you if we can help.</p>`;
 }
 function serviceView(s){
   s = {intro:s.short, includes:["Site visit and assessment","Clear written quote","Materials sourced on request","Clean-up after work","90-day workmanship warranty"], prices: s.from ? [["Starting price", s.from],["Site visit and quote","Free"]] : [["Site visit and quote","Free"]], faq:[["How do I get a quote?","Send photos on WhatsApp or book a free site visit. You get a clear written quote before any work starts."]], process: PROCESS[s.cat] || PROCESS.Technical, ...s};
@@ -1332,7 +1332,7 @@ const caseStudy = () => `<article class="case">
     <h2>${PAINT_CASE.title}</h2>
     <p class="body">${PAINT_CASE.body}</p>
     <dl class="specs">${PAINT_CASE.specs.map(s=>`<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join("")}</dl>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px"><a class="btn btn-brass" href="#contact" data-svc="painting">Book a repaint</a><a class="btn btn-ghost" href="#painting">Painting services</a></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px"><a class="btn btn-brass" href="#contact" data-svc="painting">Book a repaint</a><a class="btn btn-ghost" href="/painting/">Painting services</a></div>
   </div>
 </article>`;
 const PROJECTS = [
@@ -1470,11 +1470,13 @@ function renderGallery(filter){
 
 
 /* router */
+const svcHref = id => id==="painting" ? "/painting/" : id==="waterproofing" ? "/waterproofing/" : `/services/${id}/`;
 const app = document.getElementById("app");
 let preselect = null;
 function route(){
   const PATHS = {painting:"painting","our-work":"gallery",services:"services",contact:"contact",waterproofing:"waterproofing"};
-  const h = (location.hash||"").slice(1) || PATHS[location.pathname.split("/").filter(Boolean)[0]] || "home";
+  const seg = location.pathname.split("/").filter(Boolean);
+  const h = (location.hash||"").slice(1) || (seg[0]==="services" && seg[1] ? seg[1] : PATHS[seg[0]]) || "home";
   const svc = SERVICES.find(s=>s.id===h);
   const view = svc ? "services" : (VIEWS[h] ? h : "home");
   app.innerHTML = svc ? serviceView(svc) : VIEWS[view]();
@@ -1483,16 +1485,18 @@ function route(){
   document.getElementById("mainNav").classList.remove("open");
   document.getElementById("menuBtn").setAttribute("aria-expanded","false");
   document.querySelectorAll(".phone-txt").forEach(e=>e.textContent=PHONE_DISPLAY);
-  document.title = svc ? `${svc.name} · NAVA INTERIOR` : (view==="home" ? "NAVA INTERIOR" : `${view[0].toUpperCase()+view.slice(1)} · NAVA INTERIOR`);
+  if(location.hash || route.done) document.title = svc ? `${svc.name} · NAVA INTERIOR` : (view==="home" ? "NAVA INTERIOR" : `${view[0].toUpperCase()+view.slice(1)} · NAVA INTERIOR`);
   if(view==="gallery") renderGallery("All");
   if(view==="services" && !svc){ renderAZ(); document.getElementById("svcSearch").addEventListener("input", renderAZ); }
   if(view==="contact") setupForm();
+  route.done = true;
   window.scrollTo(0,0);
 }
 function setupForm(){
   const f = document.getElementById("bookForm");
   const d = document.getElementById("f-date");
   const today = new Date(); d.value = today.toISOString().slice(0,10); d.min = d.value;
+  try{ preselect = preselect || sessionStorage.getItem("svc"); sessionStorage.removeItem("svc"); }catch(_){}
   if(preselect){ document.getElementById("f-svc").value = preselect; preselect = null; }
   f.addEventListener("submit", e=>{
     e.preventDefault();
@@ -1521,13 +1525,13 @@ document.addEventListener("click", e=>{
   const c = e.target.closest("[data-copy]");
   if(c){ const t=c.dataset.copy; navigator.clipboard?.writeText(t).then(()=>{c.textContent="Copied";},()=>{c.textContent="Select the number above";}).catch(()=>{}); }
   const bk = e.target.closest("[data-svc]");
-  if(bk) preselect = bk.dataset.svc;
+  if(bk){ preselect = bk.dataset.svc; try{ sessionStorage.setItem("svc", preselect); }catch(_){} }
 });
 document.getElementById("menuBtn").addEventListener("click", e=>{
   const n = document.getElementById("mainNav"); const open = n.classList.toggle("open");
   e.currentTarget.setAttribute("aria-expanded", open);
 });
-document.getElementById("footSvc").innerHTML = SERVICES.slice(0,6).map(s=>`<li><a href="#${s.id}">${s.name}</a></li>`).join("");
+document.getElementById("footSvc").innerHTML = SERVICES.slice(0,6).map(s=>`<li><a href="${svcHref(s.id)}">${s.name}</a></li>`).join("");
 document.getElementById("waFloat").href = wa("Hi NAVA INTERIOR, I need help with");
 document.addEventListener("input", e=>{ const r = e.target.closest(".ba input"); if(r) r.parentElement.style.setProperty("--pos", r.value + "%"); });
 document.addEventListener("keydown", e=>{ const lb=document.getElementById("lightbox"); if(lb.hidden){ if((e.key==="Enter"||e.key===" ") && e.target.matches("figure[data-album]")){ e.preventDefault(); openAlbum(+e.target.dataset.album); } return; } if(e.key==="Escape") closeAlbum(); if(e.key==="ArrowLeft") lb._step(-1); if(e.key==="ArrowRight") lb._step(1); });
