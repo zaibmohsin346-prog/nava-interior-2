@@ -1,0 +1,12 @@
+# Old URLs from the previous site that Google still lists -> closest current page (permanent)
+/services/painting/                    /painting/                 301
+/services/painting                     /painting/                 301
+/services/waterproofing/               /waterproofing/            301
+/services/waterproofing                /waterproofing/            301
+/guides/false-ceiling-planning-guide/  /services/gypsum/          301
+/guides/false-ceiling-planning-guide   /services/gypsum/          301
+/guides/wall-moulding-ideas/           /services/wall-moulding/   301
+/guides/wall-moulding-ideas            /services/wall-moulding/   301
+/areas/*                               /                          301
+/faq/                                  /                          301
+/faq                                   /                          301
