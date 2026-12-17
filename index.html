@@ -1201,50 +1201,6 @@ home: () => `
     <div class="team-row"><div class="avatars">${[1,2,3,4,5].map(n=>`<img src="img/team-face-${n}.jpg" alt="" width="44" height="44">`).join("")}</div><p><b>Our in-house specialists</b><span>Painters, carpenters, tilers, electricians &amp; HVAC technicians</span></p></div>
   </div>
 </div></section>
-<section class="arrival" aria-label="Our team arriving at your villa">
-  <div class="arrival-track">
-    <div class="arrival-stage">
-      <div class="arrival-layer arrival-out"><img src="img/paint-villa-exterior-sand.jpg" alt="NAVA INTERIOR team painting the exterior of a villa" width="1136" height="940" loading="lazy" decoding="async"></div>
-      <div class="arrival-layer arrival-in"><img src="img/paint-villa-interior-nava.jpg" alt="NAVA INTERIOR painter working inside a finished villa living room" width="1408" height="768" loading="lazy" decoding="async"></div>
-      <div class="arrival-shade"></div>
-      <div class="arrival-text">
-        <p class="arrival-step" data-step="0"><span class="eyebrow">01 · Arrival</span><b>We arrive at your villa, and the work begins before the door is opened.</b></p>
-        <p class="arrival-step" data-step="1"><span class="eyebrow">02 · Inside</span><b>Inside, our team works room by room, with dust sheets down and nothing left behind.</b></p>
-        <p class="arrival-step" data-step="2"><span class="eyebrow">03 · Handover</span><b>One team, one point of contact, and a finished home you can hand over with confidence.</b><a class="lg-btn lg-gold" href="#contact"><span>Get a free quote</span></a></p>
-      </div>
-      <div class="arrival-progress" aria-hidden><span></span></div>
-    </div>
-  </div>
-</section>
-<style>
-.arrival{position:relative;background:#0d0d0d;color:#F7F4EF}
-.arrival-track{height:520vh}
-.arrival-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.arrival-layer{position:absolute;inset:0;will-change:transform,opacity}
-.arrival-layer img{width:100%;height:100%;object-fit:cover;display:block}
-.arrival-out{transform-origin:62% 55%;transform:scale(1)}
-.arrival-in{opacity:0;transform:scale(1.22)}
-.arrival-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,13,.85) 0%,rgba(13,13,13,.25) 55%,rgba(13,13,13,.5) 100%);pointer-events:none}
-.arrival-text{position:absolute;left:0;right:0;bottom:12vh;margin:0 auto;max-width:1100px;padding:0 20px;box-sizing:border-box}
-.arrival-step{position:absolute;left:20px;right:20px;bottom:0;margin:0;opacity:0;transform:translateY(16px);transition:none}
-.arrival-step .eyebrow{display:block;margin-bottom:14px;color:#D6B98C;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
-.arrival-step b{display:block;font-weight:600;font-size:clamp(24px,4.2vw,52px);line-height:1.12;max-width:20ch;color:#F7F4EF}
-.arrival-step .lg-btn{margin-top:26px}
-.arrival-progress{position:absolute;left:0;top:0;height:3px;width:100%;background:rgba(247,244,239,.15)}
-.arrival-progress span{display:block;height:100%;width:0;background:#D6B98C}
-@media (prefers-reduced-motion:reduce){
-  .arrival-track{height:auto}
-  .arrival-stage{position:relative;height:auto;display:grid;gap:0}
-  .arrival-layer{position:relative;inset:auto;height:60vh}
-  .arrival-in{opacity:1;transform:none}
-  .arrival-text{position:relative;bottom:auto;padding:40px 20px}
-  .arrival-step{position:relative;left:auto;right:auto;bottom:auto;opacity:1;transform:none;margin-bottom:40px}
-  .arrival-progress{display:none}
-  .arrival-shade{display:none}
-}
-</style>
-
-
 
 <section class="marquee" aria-label="Our services"><div class="marquee-track">${[0,1].map(k=>`<div class="marquee-set"${k?' aria-hidden="true"':''}>${["Interior painting","False ceilings","Carpentry & joinery","Tile & marble","Waterproofing","Swimming pools","Pergolas","AC installation","Chandeliers & lighting","Bathroom renovation","CCTV & smart home","Water heaters"].map(t=>`<span>${t.replace('&','&amp;')}</span>`).join("")}</div>`).join("")}</div></section>
 <section class="trust"><div class="wrap">
@@ -1555,44 +1511,6 @@ function renderGallery(filter){
 
 /* router */
 const svcHref = id => id==="painting" ? "/painting/" : id==="waterproofing" ? "/waterproofing/" : `/services/${id}/`;
-function initArrival(){
-  if(window._arrivalCleanup){window._arrivalCleanup();window._arrivalCleanup=null}
-
-  var sec=document.querySelector('.arrival');if(!sec)return;
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var out=sec.querySelector('.arrival-out'),inn=sec.querySelector('.arrival-in');
-  var steps=[].slice.call(sec.querySelectorAll('.arrival-step'));
-  var bar=sec.querySelector('.arrival-progress span');
-  var ticking=false;
-  function clamp(v){return v<0?0:v>1?1:v}
-  function ease(t){return t*t*(3-2*t)}
-  function render(){
-    ticking=false;
-    var r=sec.getBoundingClientRect(),total=sec.offsetHeight-window.innerHeight;
-    var p=clamp(-r.top/total);
-    // Camera leaves the exterior, pushing towards the window, then enters the interior.
-    var a=ease(clamp(p/0.42));
-    out.style.transform='scale('+(1+0.7*a).toFixed(4)+')';
-    out.style.opacity=(1-ease(clamp((p-0.38)/0.2))).toFixed(3);
-    var b=ease(clamp((p-0.3)/0.36));
-    inn.style.opacity=b.toFixed(3);
-    inn.style.transform='scale('+(1.22-0.22*ease(clamp((p-0.3)/0.5))).toFixed(4)+')';
-    // Text: each step holds, then gives way to the next.
-    var idx=p<0.36?0:p<0.7?1:2;
-    steps.forEach(function(el,i){
-      var on=i===idx;
-      el.style.opacity=on?'1':'0';
-      el.style.transform=on?'translateY(0)':'translateY(16px)';
-      el.style.transition='opacity .6s ease, transform .6s ease';
-    });
-    bar.style.width=(p*100).toFixed(2)+'%';
-  }
-  function request(){if(!ticking){ticking=true;requestAnimationFrame(render)}}
-  window.addEventListener('scroll',request,{passive:true});
-  window.addEventListener('resize',request);
-  window._arrivalCleanup=function(){window.removeEventListener('scroll',request);window.removeEventListener('resize',request)};
-  render();
-}
 const app = document.getElementById("app");
 let preselect = null;
 function route(){
@@ -1602,7 +1520,6 @@ function route(){
   const svc = SERVICES.find(s=>s.id===h);
   const view = svc ? "services" : (VIEWS[h] ? h : "home");
   app.innerHTML = svc ? serviceView(svc) : VIEWS[view]();
-initArrival();
   document.querySelectorAll("nav.main a").forEach(a=>a.toggleAttribute("aria-current", a.getAttribute("href")==="#"+view) || a.removeAttribute("aria-current"));
   document.querySelectorAll("nav.main a").forEach(a=>{ if(a.getAttribute("href")==="#"+view) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   document.getElementById("mainNav").classList.remove("open");
