@@ -1201,6 +1201,53 @@ home: () => `
     <div class="team-row"><div class="avatars">${[1,2,3,4,5].map(n=>`<img src="img/team-face-${n}.jpg" alt="" width="44" height="44">`).join("")}</div><p><b>Our in-house specialists</b><span>Painters, carpenters, tilers, electricians &amp; HVAC technicians</span></p></div>
   </div>
 </div></section>
+<section class="cj" aria-label="NAVA INTERIOR renovation journey">
+  <div class="cj-track">
+    <div class="cj-stage">
+      <!-- ASSET CONFIG: replace these paths when real footage or stills exist. -->
+      <div class="cj-layer" data-scene="0"><img src="img/paint-villa-exterior-sand.jpg" alt="Villa exterior in Dubai with the NAVA INTERIOR team at work" loading="eager" decoding="async"></div>
+      <div class="cj-layer" data-scene="1"><img src="img/paint-villa-team-evening.jpg" alt="NAVA INTERIOR team preparing walls inside a villa" loading="lazy" decoding="async"></div>
+      <div class="cj-layer" data-scene="2"><img src="img/paint-villa-interior-nava.jpg" alt="NAVA INTERIOR painter finishing a villa interior" loading="lazy" decoding="async"></div>
+      <div class="cj-layer" data-scene="3"><img src="img/moulding-living-room.jpg" alt="Completed living room with premium finishes and warm lighting" loading="lazy" decoding="async"></div>
+      <div class="cj-shade"></div>
+      <div class="cj-copy">
+        <p class="cj-step" data-step="0"><span class="cj-brand">NAVA INTERIOR</span><b>Renovation &amp; Interior Fit-Out in Dubai</b></p>
+        <p class="cj-step" data-step="1"><b>Your vision. Our craftsmanship.</b></p>
+        <p class="cj-step" data-step="2"><b>Precision in every detail.</b></p>
+        <p class="cj-step" data-step="3"><b>Transform Your Villa with NAVA INTERIOR</b><a class="lg-btn lg-gold" href="#contact"><span>Request a Consultation</span></a></p>
+      </div>
+      <div class="cj-progress" aria-hidden><span></span></div>
+    </div>
+  </div>
+</section>
+<style>
+.cj{position:relative;background:#1C1C1C;color:#F7F4EF}
+.cj-track{height:460vh}
+.cj-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.cj-layer{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+.cj-layer img{width:100%;height:100%;object-fit:cover;display:block}
+.cj-layer[data-scene="0"]{opacity:1}
+.cj-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,28,28,.88) 0%,rgba(28,28,28,.2) 60%,rgba(28,28,28,.45) 100%);pointer-events:none}
+.cj-copy{position:absolute;left:0;right:0;bottom:12vh;padding:0 20px;max-width:1100px;margin:0 auto;box-sizing:border-box}
+.cj-step{position:absolute;left:20px;right:20px;bottom:0;margin:0;opacity:0;transform:translateY(16px)}
+.cj-brand{display:block;margin-bottom:14px;color:#D6B98C;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
+.cj-step b{display:block;font-weight:600;font-size:clamp(26px,4.6vw,56px);line-height:1.12;max-width:20ch;color:#F7F4EF}
+.cj-step .lg-btn{margin-top:26px}
+.cj-progress{position:absolute;left:0;top:0;height:3px;width:100%;background:rgba(247,244,239,.15)}
+.cj-progress span{display:block;height:100%;width:0;background:#D6B98C}
+@media (prefers-reduced-motion:reduce){
+  .cj-track{height:auto}
+  .cj-stage{position:relative;height:auto}
+  .cj-layer{position:relative;inset:auto;height:55vh;opacity:1}
+  .cj-layer[data-scene]{display:none}
+  .cj-layer[data-scene="3"]{display:block}
+  .cj-shade{display:none}
+  .cj-copy{position:relative;bottom:auto;padding:40px 20px}
+  .cj-step{position:relative;left:auto;right:auto;bottom:auto;opacity:1;transform:none;margin-bottom:36px}
+  .cj-progress{display:none}
+}
+</style>
+
 
 <section class="marquee" aria-label="Our services"><div class="marquee-track">${[0,1].map(k=>`<div class="marquee-set"${k?' aria-hidden="true"':''}>${["Interior painting","False ceilings","Carpentry & joinery","Tile & marble","Waterproofing","Swimming pools","Pergolas","AC installation","Chandeliers & lighting","Bathroom renovation","CCTV & smart home","Water heaters"].map(t=>`<span>${t.replace('&','&amp;')}</span>`).join("")}</div>`).join("")}</div></section>
 <section class="trust"><div class="wrap">
@@ -1511,6 +1558,42 @@ function renderGallery(filter){
 
 /* router */
 const svcHref = id => id==="painting" ? "/painting/" : id==="waterproofing" ? "/waterproofing/" : `/services/${id}/`;
+function initCJ(){
+  if(window._cjCleanup){window._cjCleanup();window._cjCleanup=null}
+  var sec=document.querySelector('.cj');if(!sec)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var layers=[].slice.call(sec.querySelectorAll('.cj-layer'));
+  var steps=[].slice.call(sec.querySelectorAll('.cj-step'));
+  var bar=sec.querySelector('.cj-progress span');
+  var ticking=false;
+  function clamp(v){return v<0?0:v>1?1:v}
+  function ease(t){return t*t*(3-2*t)}
+  function render(){
+    ticking=false;
+    var r=sec.getBoundingClientRect(),total=sec.offsetHeight-window.innerHeight;
+    var p=clamp(-r.top/total);
+    var n=layers.length-1,pos=p*n;
+    layers.forEach(function(el,i){
+      var d=pos-i;
+      var o=d<-1||d>1?0:(d<0?1+d:1-d);
+      el.style.opacity=clamp(o).toFixed(3);
+      el.style.transform='scale('+(1.12-0.12*ease(clamp(1-Math.abs(d)))).toFixed(4)+')';
+    });
+    var idx=Math.min(steps.length-1,Math.round(pos));
+    steps.forEach(function(el,i){
+      var on=i===idx;
+      el.style.opacity=on?'1':'0';
+      el.style.transform=on?'translateY(0)':'translateY(16px)';
+      el.style.transition='opacity .6s ease, transform .6s ease';
+    });
+    bar.style.width=(p*100).toFixed(2)+'%';
+  }
+  function request(){if(!ticking){ticking=true;requestAnimationFrame(render)}}
+  window.addEventListener('scroll',request,{passive:true});
+  window.addEventListener('resize',request);
+  window._cjCleanup=function(){window.removeEventListener('scroll',request);window.removeEventListener('resize',request)};
+  render();
+}
 const app = document.getElementById("app");
 let preselect = null;
 function route(){
@@ -1520,6 +1603,7 @@ function route(){
   const svc = SERVICES.find(s=>s.id===h);
   const view = svc ? "services" : (VIEWS[h] ? h : "home");
   app.innerHTML = svc ? serviceView(svc) : VIEWS[view]();
+initCJ();
   document.querySelectorAll("nav.main a").forEach(a=>a.toggleAttribute("aria-current", a.getAttribute("href")==="#"+view) || a.removeAttribute("aria-current"));
   document.querySelectorAll("nav.main a").forEach(a=>{ if(a.getAttribute("href")==="#"+view) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   document.getElementById("mainNav").classList.remove("open");
